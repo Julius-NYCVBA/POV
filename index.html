@@ -286,8 +286,8 @@ const SR={
  A:{1:[8.4,5.2],2:[7.3,4.5],3:[4.5,.9],4:[2.6,.9],5:[1.7,5.3],6:[4.5,5.3]},
  B:{1:[7.4,5.3],2:[7.6,.9],3:[5,.8],4:[1.6,4.6],5:[4.3,5.4],6:[5.7,1.75]},
  C:{1:[7.4,5.3],2:[7.6,.9],3:[2,4.6],4:[1.2,.9],5:[2,1.85],6:[4.6,5.3]},
- D:{1:[8.4,5.6],2:[7,4.6],3:[4.9,.9],4:[3.4,.8],5:[1.7,5.3],6:[4.5,5.3]},
- E:{1:[7.2,5.3],2:[7.6,.9],3:[5.6,.8],4:[1.7,4.6],5:[4.2,5.4],6:[5.2,1.9]},
+ D:{1:[6.6,8.55],2:[7,4.6],3:[4.9,.9],4:[3.4,.8],5:[1.7,5.3],6:[4.5,5.3]},
+ E:{1:[7.2,5.3],2:[7.6,.9],3:[5.6,.8],4:[1.7,4.6],5:[4.2,5.4],6:[5.7,8.55]},
  F:{1:[7.4,5.3],2:[6.6,.8],3:[2.2,4.6],4:[1.2,.9],5:[3.4,8.55],6:[4.6,5.3]}};
 const SLOTS=['OHf','MBf','Rf','MBb','OHb','Rb'];
 const DEF={OHf:[1,.75,'Left front'],MBf:[4.5,.75,'Middle front'],Rf:[8,.75,'Right front'],MBb:[1.3,3.3,'Left back'],OHb:[4.5,8.2,'Middle back'],Rb:[7.7,3.3,'Right back']};
@@ -632,7 +632,7 @@ function srWhy(id,r){
  ctxL(r);
  const z=zoneOf(id,r),n=N(id),A=q=>N(atZone(q,r));
  const RFi=SYSK==='6-2'?`${n} is the front-row setter, so ${n} hits this rotation.`:`${n} is the opposite and hits on the right.`;
- const RBs=SYSK==='5-1'?` After the pass, ${n} can attack from the back row on the right.`:` ${n} is the back-row setter and plays defense this rotation.`;
+ const RBs=SYSK==='5-1'?` From back there ${n} has room for a full approach, so after the pass ${n} can attack from the back row on the right.`:` ${n} is the back-row setter and plays defense this rotation.`;
  const T={
   A:{
    1:`${n} is the setter in zone 1, so ${n} has to stay behind ${A(2)} (zone 2) and right of ${A(6)} (zone 6). ${A(2)} passes on the right, so ${n} tucks in deep, just behind ${A(2)}. This is the setter's longest run, so ${n} leaves the moment the server hits the ball.`,
@@ -659,14 +659,14 @@ function srWhy(id,r){
    4:`${n} is the setter in zone 4, so ${n} has to stay left of ${A(3)} and in front of ${A(5)}. ${n} waits at the net just left of the middle and slides right to the target as soon as the server hits the ball.`,
    3:`${n} doesn't pass. ${n} waits at the net to the right of ${A(4)}, so ${A(4)} stays legal, and gets ready to hit in the middle.`,
    2:`${n} passes on the right. ${n} stays a little forward so ${A(1)} can stand behind, then goes out to the left to attack after the pass.`,
-   1:`${n} doesn't pass. ${n} has to stay behind ${A(2)} and right of ${A(6)}, so ${n} tucks in deep on the right, out of the passing lanes.${RBs}`,
+   1:`${n} doesn't pass. ${n} stands back at the end line on the right, behind the passers and out of their way. ${n} has to stay behind ${A(2)} and right of ${A(6)}.${RBs}`,
    5:`${n} is in zone 5: behind ${A(4)} and left of ${A(6)}. ${n} passes the left third of the court.`,
    6:`${n} is in zone 6: behind ${A(3)} and between ${A(5)} and ${A(1)}. ${n} passes the middle of the court.`},
   E:{
    3:`${n} is the setter in zone 3 and is already at the net, right next to the target. ${n} only has to stay between ${A(4)} and ${A(2)} and in front of ${A(6)}.`,
    2:`${n} doesn't pass. ${n} waits at the net on the right, then slides to the middle after the serve to hit and block.`,
    4:`${n} passes on the left. ${n} stays a little forward so ${A(5)} can stand behind, and is already on the left side to attack.`,
-   6:`${n} doesn't pass. ${n} hides right behind ${A(3)} near the net, out of the passing lanes, and has to stay between ${A(5)} and ${A(1)}.${RBs}`,
+   6:`${n} doesn't pass. ${n} stands back at the end line between ${A(5)} and ${A(1)}, behind the passers and out of their way. ${n} has to stay right of ${A(5)}, left of ${A(1)} and behind ${A(3)}.${RBs}`,
    5:`${n} is in zone 5: behind ${A(4)} and left of ${A(6)}. ${n} passes the middle of the court.`,
    1:`${n} is in zone 1: behind ${A(2)} and right of ${A(6)}. ${n} passes the right third of the court.`},
   F:{
@@ -794,7 +794,7 @@ function summary(r,ph){
  ctxL(r,ph==='def');
  const s=slots(r),A=z=>N(atZone(z,r)),set=setter(r),S=N(set),setB=setSide(r)==='b',o=otherR(r);
  if(ph==='zones')return `${S} sets this rotation from zone ${zoneOf(set,r)}, in the ${setB?'back':'front'} row. Front row from left to right: ${A(4)}, ${A(3)}, ${A(2)}. ${setB?'That makes three hitters at the net.':'That makes two hitters at the net plus the setter.'}`;
- if(ph==='sr')return {A:`Setter in zone 1. ${S} has to stay behind ${N(s.OHf)}, who passes on the right, so this is the longest run to the target.`,B:`Setter in zone 6. ${S} hides right behind ${N(s.Rf)}, who stands at the net: the shortest run to the target.`,C:`Setter in zone 5. ${S} tucks in behind ${N(s.MBf)} at the net on the left.`,D:`Setter in zone 4, front row. ${S} waits at the net left of ${N(s.MBf)} and slides right to the target.`,E:`Setter in zone 3, front row. ${S} starts at the net next to the target, with ${N(s.Rb)} hiding behind.`,F:`Setter in zone 2, front row. ${S} starts at the net on the right, where the target is.`}[pat(r)]+` ${N(s.OHf)}, ${N(s.OHb)} and ${N(s.MBb)} pass. ${S}, ${N(o)} and ${N(s.MBf)} stay out of the way.`;
+ if(ph==='sr')return {A:`Setter in zone 1. ${S} has to stay behind ${N(s.OHf)}, who passes on the right, so this is the longest run to the target.`,B:`Setter in zone 6. ${S} hides right behind ${N(s.Rf)}, who stands at the net: the shortest run to the target.`,C:`Setter in zone 5. ${S} tucks in behind ${N(s.MBf)} at the net on the left.`,D:`Setter in zone 4, front row. ${S} waits at the net left of ${N(s.MBf)} and slides right to the target.`,E:`Setter in zone 3, front row. ${S} starts at the net next to the target, and ${N(s.Rb)} waits back at the end line.`,F:`Setter in zone 2, front row. ${S} starts at the net on the right, where the target is.`}[pat(r)]+` ${N(s.OHf)}, ${N(s.OHb)} and ${N(s.MBb)} pass. ${S}, ${N(o)} and ${N(s.MBf)} stay out of the way.`;
  if(ph==='att')return setB?`The pass is up. ${S} sets from the target. Three hitters at the net: ${N(s.OHf)} on the left, ${N(s.MBf)} in the middle, ${N(s.Rf)} on the right.`:`The pass is up. ${S} sets from the target at the net. Two front-row hitters: ${N(s.OHf)} on the left and ${N(s.MBf)} in the middle.${SYSK==='5-1'?` ${N(s.Rb)} can attack from the back row on the right, and ${N(s.OHb)} can hit a pipe.`:` ${N(s.OHb)} can hit a pipe from the back row.`}`;
  return `We served. Everyone goes to base: ${N(s.OHf)}, ${N(s.MBf)} and ${N(s.Rf)} at the net, ${N(s.MBb)} and ${N(s.Rb)} with a foot on the 10-foot line, and ${N(s.OHb)} deep in the middle.`;
 }
