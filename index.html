@@ -288,7 +288,7 @@ const SR={
  C:{1:[7.4,5.3],2:[7.6,.9],3:[2,4.6],4:[1.2,.9],5:[2,1.85],6:[4.6,5.3]},
  D:{1:[8.4,5.6],2:[7,4.6],3:[4.9,.9],4:[3.4,.8],5:[1.7,5.3],6:[4.5,5.3]},
  E:{1:[7.2,5.3],2:[7.6,.9],3:[5.6,.8],4:[1.7,4.6],5:[4.2,5.4],6:[5.2,1.9]},
- F:{1:[7.4,5.3],2:[6.6,.8],3:[2.2,4.6],4:[1.2,.9],5:[1,2.3],6:[4.6,5.3]}};
+ F:{1:[7.4,5.3],2:[6.6,.8],3:[2.2,4.6],4:[1.2,.9],5:[3.4,8.55],6:[4.6,5.3]}};
 const SLOTS=['OHf','MBf','Rf','MBb','OHb','Rb'];
 const DEF={OHf:[1,.75,'Left front'],MBf:[4.5,.75,'Middle front'],Rf:[8,.75,'Right front'],MBb:[1.3,3.3,'Left back'],OHb:[4.5,8.2,'Middle back'],Rb:[7.7,3.3,'Right back']};
 const DSIT={
@@ -673,7 +673,7 @@ function srWhy(id,r){
    2:`${n} is the setter in zone 2, already at the net on the right where the target is. ${n} only has to stay right of ${A(3)} and in front of ${A(1)}. This is the setter's easiest start.`,
    4:`${n} doesn't pass. ${n} waits at the net on the left, then moves to the middle after the serve.`,
    3:`${n} is in zone 3, so ${n} has to stay right of ${A(4)} and in front of ${A(6)}. ${n} passes on the left and is already on that side to attack.`,
-   5:`${n} doesn't pass. ${n} hides behind ${A(4)} on the left, out of the passing lanes, and has to stay left of ${A(6)}.${RBs}`,
+   5:`${n} doesn't pass. ${n} stands back at the end line between ${A(3)} and ${A(6)}, behind the passers and out of their way. ${n} has to stay left of ${A(6)} and behind ${A(4)}.${RBs}`,
    6:`${n} is in zone 6: behind ${A(3)} and between ${A(5)} and ${A(1)}. ${n} passes the middle of the court.`,
    1:`${n} is in zone 1: behind ${A(2)} and right of ${A(6)}. ${n} passes the right third of the court.`}};
  let t=T[pat(r)][z];
