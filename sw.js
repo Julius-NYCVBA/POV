@@ -1,7 +1,7 @@
 /* Offline support. Pages and files load from the network when it is there
    (so updates on GitHub show up right away) and from this cache when it is not.
    Leaderboard requests to Supabase are never cached. */
-const CACHE = 'rotations-v2';
+const CACHE = 'rotations-v4';
 const SHELL = [
   './', './index.html', './coach.html', './shared.js', './config.js', './court3d.js', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'
